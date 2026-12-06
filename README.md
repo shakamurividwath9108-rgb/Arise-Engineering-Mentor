@@ -12,7 +12,7 @@ Opening `index.html` directly also works as a downloaded offline edition. Sudoku
 
 ## Deploy on Vercel
 
-The project is configured as a static **Other** app with Vercel Functions. Import this project folder—the one containing `index.html` and `vercel.json`—as the Vercel project root. Keep the framework preset as **Other**, leave the build command empty, and use the included output directory (`.`). Vercel detects API functions from the `api` folder; no environment variables or API keys are required to deploy. The included `.vercelignore` excludes local room data, tests, the old nested copy, and the local-only server. The original app logo is `assets/arise-logo.svg`; the browser/app icon is `arise-mark.svg`.
+The project is configured as a static **Other** app with Vercel Functions. Import this project folder—the one containing `index.html` and `vercel.json`—as the Vercel project root. Keep the framework preset as **Other**, leave the build command empty, and use the included output directory (`.`). Vercel detects API functions from the `api` folder; no environment variables or API keys are required to deploy. The included `.vercelignore` excludes local room data, tests, the old nested copy, and the local-only server. The original app logo is `arise-logo.svg`; the browser/app icon is `arise-mark.svg`.
 
 ARISE runs without setting any environment variables. Live hackathons, AI/data engineering signals and Codeforces topic suggestions run through `/api/hackathons`, `/api/signals` and `/api/problems` after deployment. Study rooms run on the local Node server and do not use a third-party database or API key. Vercel serves the learning app and its feeds; shared-room sync is disabled there.
 
@@ -67,7 +67,7 @@ Study rooms use invite codes and do not have user accounts, per-member authoriza
 - `api/`, `vercel-api/`, `vercel.json`: Vercel endpoints for feeds, Codeforces and persistent invite-code rooms
 - `engineering-atlas-v1.js`, `practice-ranks-v22.js`, `arise-hunter-v1.css`: four-year skill passport, E→S difficulty guide and hunter interface refresh
 - `arise-ui-v22.css`: keeps Sudoku difficulty and New Puzzle controls readable at desktop and narrow widths
-- `sw.js`, `manifest.webmanifest`, `arise-mark.svg`, `assets/arise-logo.svg`, `assets/hunter-gate.png`, `assets/jinwoo-profile.png`, `assets/arise-gate-logo.png` (reference artwork): installable app shell, hunter scene, supplied profile portrait and original ARISE gate logo
+- `sw.js`, `manifest.webmanifest`, `arise-mark.svg`, `arise-logo.svg`, `hunter-gate.png`, `jinwoo-profile.png`, `arise-gate-logo.png` (reference artwork): installable app shell, hunter scene, supplied profile portrait and original ARISE gate logo
 
 ## New researched learning resources
 

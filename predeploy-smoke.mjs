@@ -66,8 +66,8 @@ for (const file of scriptFiles) {
 const vercelConfig = JSON.parse(await fs.readFile(path.join(ROOT, 'vercel.json'), 'utf8'));
 assert.equal(vercelConfig.framework, null, 'Vercel must deploy the app as a static Other project.');
 assert.equal(vercelConfig.outputDirectory, '.', 'Vercel must publish the app root.');
-assert.match(html, /assets\/arise-logo\.svg/, 'The original ARISE logo must be used in the app header.');
-assert.equal(existsSync(path.join(ROOT, 'assets', 'arise-logo.svg')), true, 'The original ARISE logo must ship with the project.');
+assert.match(html, /src=["']arise-logo\.svg(?:\?|["'])/, 'The original ARISE logo must be used in the app header.');
+assert.equal(existsSync(path.join(ROOT, 'arise-logo.svg')), true, 'The original ARISE logo must ship with the project.');
 pass(`syntax + assets + unique IDs + ${resources.length} HTTPS resource links + Vercel packaging`);
 
 assert.equal('functions' in vercelConfig, false, 'Vercel should auto-detect API files without stale function patterns.');

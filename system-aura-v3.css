@@ -113,7 +113,7 @@
 [data-theme="dark"] .hunter-welcome h1{font-size:clamp(25px,2.6vw,35px);text-shadow:0 0 30px #aa63ff2b}
 [data-theme="dark"] .hunter-welcome .eyebrow{color:#83dfff}
 [data-theme="dark"] .hunter-screen{position:relative;isolation:isolate;overflow:hidden;margin:0 0 18px;padding:13px 15px 12px;border:1px solid #9a72dc;border-radius:5px;background:#070810;box-shadow:0 0 0 1px #57dfff30,0 0 30px #672ab433,0 18px 55px #010107a8}
-[data-theme="dark"] .hunter-screen::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#070810f5 0%,#080811e8 32%,#080811b8 62%,#0708108a 100%),linear-gradient(0deg,#070810ef 0%,transparent 72%),url("assets/hunter-gate.png") center 43%/cover no-repeat;opacity:.96}
+[data-theme="dark"] .hunter-screen::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#070810f5 0%,#080811e8 32%,#080811b8 62%,#0708108a 100%),linear-gradient(0deg,#070810ef 0%,transparent 72%),url("hunter-gate.png") center 43%/cover no-repeat;opacity:.96}
 [data-theme="dark"] .hunter-screen::after{content:"";position:absolute;z-index:-1;inset:5px;pointer-events:none;border:1px solid #67dfff29;background:repeating-linear-gradient(0deg,transparent 0 37px,#bb8bff08 38px,#bb8bff08 39px,transparent 40px);mask-image:linear-gradient(90deg,#000 0%,transparent 25%,transparent 78%,#000 100%)}
 [data-theme="dark"] .hunter-screen-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 7px 11px;border-bottom:1px solid #9872c575;color:#d6c2f1;font:700 9px/1.2 var(--font);letter-spacing:1.8px}
 [data-theme="dark"] .hunter-screen-head>span:first-child{display:flex;align-items:center;gap:9px}
