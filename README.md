@@ -38,7 +38,7 @@ Engineering Signals pulls public arXiv, GitHub, Hugging Face, Dev.to and Hacker 
 
 ## Study and resources
 
-The 48-month plan starts with your current C studies, keeps exam months lighter, and gradually introduces Python, DSA, math, ML, GenAI, data engineering, deployment, cybersecurity, research, entrepreneurship and communication. Each month explains why that topic comes next, what to study, an artifact to build and evidence to track. Adjust dates to your actual Vardhaman semester calendar; the suggested 9.5+ CGPA and career outcomes are targets, never guarantees.
+The 12-month plan starts with your current C studies, keeps exam weeks lighter, and gradually introduces Python, DSA, math, ML, agentic AI, deployment and portfolio work. Each month has four weekly checkpoints and an artifact to build. Adjust dates to your actual Vardhaman semester calendar; academic commitments take priority.
 
 - **Skills & courses:** staged paths for programming, data, ML, deep learning, NLP, computer vision, prompt engineering, production and research. The separate **Engineering Resources** view groups BTech foundations, tools, books, exams and the **AI & Prompting** shelf with free/paid labels, searchable notes, favorites and explored tracking.
 - **Coding practice:** topic-level notes, lecture links and exercises from GeeksforGeeks, HackerRank, Codeforces, Exercism, CSES and other practice sites.
@@ -47,6 +47,37 @@ The 48-month plan starts with your current C studies, keeps exam months lighter,
 - **Study rooms:** local hosting saves rooms to `.arise-data/rooms.json` and updates them live. Vercel does not provide shared-room storage; run **Start ARISE.cmd** to use rooms.
 
 The in-app ARISE Study Guide opens with a brief system-reveal effect. It searches the local resource library and helps open roadmap, study and feed sections. It does not connect to Gemini, DeepSeek, ChatGPT or another model, and it requires no API key. Public feed refreshes use ARISE's own `/api` routes when online. On startup, the guide removes legacy provider-key entries saved by older ARISE versions from this browser profile.
+
+## Mentor Studio and the 2027 plan
+
+The **Mentor Studio** adds a first-year-focused month-by-month 2027 roadmap, weekly checkboxes, exam-week and normal-week routines, a local progress review, one-question-at-a-time reflection coach, a hackathon idea evidence worksheet, and an editable local event tracker. It reads existing ARISE study/progress totals but saves its own reviews and event rows in this browser only. Use CSV export/import to move the event table to Google Sheets; ICS export creates calendar reminders 14, 7 and 2 days before saved deadlines. Dates entered in the tracker should be transcribed from the organizer's current rules, not inferred from search snippets. Project targets call for a clean README, deployed demo and short failure/limitations note for each shipped project.
+
+The app suggests React + FastAPI + Supabase as one small web-app stack, with Streamlit as a simpler model-demo alternative. These are **candidates, not verified free-tier promises**: check current provider limits, privacy terms and deployment availability before selecting a service. The roadmap uses no paid API or compute assumptions.
+
+Research source pages could not be opened during the Mentor Studio update because DNS resolution failed. The resource shortlist, course lengths/access, book editions and legal free access, Codeforces outcomes/rating bands, TED talk durations, and 2027 event windows are therefore explicitly marked **UNVERIFIED** in the UI. No SIH, Solution Challenge, Imagine Cup or MLH 2027 dates are guessed, and four TED/TEDx recommendations are deliberately omitted until their official pages can be checked. Recheck each current official source before using a resource or applying to an event. The built-in idea worksheet is a source-gathering checklist, not a live web research agent.
+
+### Optional weekly Google Sheets reminders
+
+The no-scraping automation reads a manually maintained `Tracker` sheet and produces a weekly Markdown reminder report, CSV export and importable `.ics` file. It does not fetch or scrape event directories. To enable the private-sheet workflow:
+
+1. Make a Google Sheet with a tab named `Tracker` and a first row matching the headings in `automation/hackathons.example.csv`.
+2. Create a Google Cloud service account with read access to Sheets API, share the sheet with its service-account email as a Viewer, and store its JSON key in the private GitHub repository secret `GOOGLE_SERVICE_ACCOUNT_JSON`. Store the sheet ID in `GOOGLE_SHEET_ID`. Never commit the key or tracker data.
+3. Keep the repository private when using this workflow: reports/ICS files contain event names, deadlines and application status. In a public repository the workflow intentionally falls back to the empty CSV template and does not upload artifacts.
+4. Run **Actions → Hackathon deadline review → Run workflow** to test, or let its Sunday 03:30 UTC schedule run (09:00 IST). Private runs keep the CSV/ICS/report as a seven-day artifact. Confirm the current Google API quotas and GitHub Actions availability for your account before relying on it.
+
+For a local run without Google credentials:
+
+```sh
+python automation/hackathon_reminders.py
+```
+
+Set `HACKATHON_CSV` to a private CSV export and `ARISE_OUTPUT_DIR` to a local output folder if needed. Run its focused tests with:
+
+```sh
+python -m unittest automation.test_hackathon_reminders
+```
+
+The sources directory lists official event portals for manual research. Automated access terms/robots guidance and any official API/RSS feeds have not been independently verified here, so no scraping or third-party Apify actor is enabled. Apify costs/reliability and free-tier suitability are also **UNVERIFIED**.
 
 ## Offline and sharing
 
@@ -58,7 +89,7 @@ Study rooms use invite codes and do not have user accounts, per-member authoriza
 
 ## Files
 
-- `index.html`, `styles.css`, `extras.css`, `simple-ux.css`, `arise-theme.css`, `system-aura.css`, `system-aura-v3.css`, `system-aura-v4.css`, `system-aura-v5.css`, `study-hub.css`, `cp-roadmap.css`: hunter-system app interface, clearer navigation, topic resource cards, theme contrast, motion effects and accessible styles
+- `index.html`, `styles.css`, `extras.css`, `simple-ux.css`, `arise-theme.css`, `system-aura.css`, `system-aura-v3.css`, `system-aura-v4.css`, `system-aura-v5.css`, `study-hub.css`, `cp-roadmap.css`, `mentor-studio.css`: hunter-system app interface, clearer navigation, topic resource cards, theme contrast, motion effects and accessible styles
 - `data.js`, `study-data.js`: curriculum, resources, GATE, communication, TED/TEDx and reference catalogs
 - `app-v18.js`: hunter interface logic, tracker, planner, flexible focus timer, notes, feed refresh, and Sudoku clock lifecycle
 - `cp-roadmap.js`, `topic-media-v17.js`: competitive-programming pathway and language-specific lecture/practice links
@@ -66,6 +97,8 @@ Study rooms use invite codes and do not have user accounts, per-member authoriza
 - `server.mjs`: live public feeds, Codeforces suggestions and room sync
 - `api/`, `vercel-api/`, `vercel.json`: Vercel endpoints for feeds, Codeforces and persistent invite-code rooms
 - `engineering-atlas-v1.js`, `practice-ranks-v22.js`, `arise-hunter-v1.css`: four-year skill passport, E→S difficulty guide and hunter interface refresh
+- `mentor-studio-data.js`, `mentor-studio.js`: 2027 plan, browser-local progress/review, source-marked resources, hackathon tracker and evidence-first idea worksheet
+- `automation/`, `.github/workflows/hackathon-reminders.yml`: optional no-scrape Google Sheets deadline reminders and ICS export
 - `arise-ui-v22.css`: keeps Sudoku difficulty and New Puzzle controls readable at desktop and narrow widths
 - `sw.js`, `manifest.webmanifest`, `arise-mark.svg`, `arise-logo.svg`, `hunter-gate.png`, `jinwoo-profile.png`, `arise-gate-logo.png` (reference artwork): installable app shell, hunter scene, supplied profile portrait and original ARISE gate logo
 

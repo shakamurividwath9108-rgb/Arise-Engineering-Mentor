@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="simple-ux.css?v=arise-ux-5">
   <link rel="stylesheet" href="app-experience-v1.css?v=arise-experience-2">
   <link rel="stylesheet" href="hunter-light-v1.css?v=arise-1">
+  <link rel="stylesheet" href="mentor-studio.css?v=mentor-2">
   <title>ARISE — your engineering mentor</title>
 </head>
 <body>
@@ -46,6 +47,7 @@
         </details>
         <details class="nav-group" data-nav-group="opportunities">
           <summary><span>✦</span> Build & connect</summary>
+          <button class="nav-item" data-view="mentor"><span>◎</span> Mentor studio</button>
           <button class="nav-item" data-view="career"><span>↗</span> Career roadmap</button>
           <button class="nav-item" data-view="hackathons"><span>✦</span> Live hackathons <i class="live-pill">LIVE</i></button>
           <button class="nav-item" data-view="signals"><span>◌</span> AI & tech updates <i class="live-pill">LIVE</i></button>
@@ -135,6 +137,20 @@
 
         <section class="view" id="view-resources"><div class="page-title-row"><div><div class="eyebrow">GOOD MATERIAL, ONE CLICK AWAY</div><h1>Resource library</h1><p class="muted">Video lectures, official course notes, practice, hackathon craft, communication, TED talks, GATE prep and free legal books.</p></div><label class="search-wrap library-search"><span>⌕</span><input id="resource-search" type="search" placeholder="Search resources, books, TED talks…"></label></div><div id="resource-discovery-addon"></div><div id="resource-categories"></div><div class="sources-note">ARISE links to official publishers, open textbooks, courseware and focused YouTube searches. Some resources require sign-in; availability and exam versions can change.</div></section>
         <section class="view" id="view-engineering"><div class="page-title-row"><div><div class="eyebrow">B.TECH FIELD GUIDE · BOOKMARKABLE · SAVED LOCALLY</div><h1>Engineering resources</h1><p class="muted">Coursework foundations, study tools and AI skills. Check your current Vardhaman syllabus before scheduling a topic.</p></div><div class="engineering-page-actions"><button type="button" class="button button-outline" data-engineering-surprise>✦ Surprise me</button></div></div><div id="engineering-resource-app"></div></section>
+        <section class="view" id="view-mentor" aria-labelledby="mentor-title">
+          <div class="page-title-row mentor-title-row"><div><div class="eyebrow">YOUR 2027 BUILD PLAN · SAVED ON THIS DEVICE</div><h1 id="mentor-title">Mentor studio</h1><p class="muted">A realistic path alongside first-year college work: two heavy tracks at a time, project evidence over course collecting, and exam weeks protected.</p></div><span class="local-tag">18 H/WEEK MAX · LOCAL DATA</span></div>
+          <div class="mentor-research-alert" id="mentor-research-alert"></div>
+          <div class="mentor-tabs" id="mentor-tabs" role="tablist" aria-label="Mentor studio sections">
+            <button type="button" class="mentor-tab active" role="tab" aria-selected="true" data-mentor-tab="roadmap">2027 roadmap</button>
+            <button type="button" class="mentor-tab" role="tab" aria-selected="false" data-mentor-tab="progress">Progress & review</button>
+            <button type="button" class="mentor-tab" role="tab" aria-selected="false" data-mentor-tab="hackathons">Hackathon tracker</button>
+            <button type="button" class="mentor-tab" role="tab" aria-selected="false" data-mentor-tab="coach">Coach & resources</button>
+          </div>
+          <div class="mentor-panel active" id="mentor-panel-roadmap" role="tabpanel"></div>
+          <div class="mentor-panel" id="mentor-panel-progress" role="tabpanel" hidden></div>
+          <div class="mentor-panel" id="mentor-panel-hackathons" role="tabpanel" hidden></div>
+          <div class="mentor-panel" id="mentor-panel-coach" role="tabpanel" hidden></div>
+        </section>
       </div>
       <footer class="footer"><span>✦ ARISE <i>— build your next chapter</i></span><span>Made for focus, progress and good people.</span></footer>
     </main>
@@ -155,6 +171,8 @@
   <script src="arise-resource-agent-v2.js?v=arise-agent-5" defer></script>
   <script src="resource-discovery-v2.js?v=arise-mentor-3" defer></script>
   <script src="practice-ranks-v22.js" defer></script>
+    <script src="mentor-studio-data.js?v=mentor-2" defer></script>
+    <script src="mentor-studio.js?v=mentor-2" defer></script>
 </body>
 </html>
 
